@@ -1,0 +1,17 @@
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest / Coverage artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Virtual environments 
+venv/
+.venv/
+
+# Environment / secret files
+.env
+*.pem

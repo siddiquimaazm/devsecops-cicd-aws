@@ -1,0 +1,17 @@
+# Auto-detect text files and normalize line endings in Git
+* text=auto eol=lf
+
+# Shell scripts must stay LF (Linux / EC2 / GitHub Actions)
+*.sh text eol=lf
+
+# YAML & Python files
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+
+# Binary files (do not touch)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pem binary
