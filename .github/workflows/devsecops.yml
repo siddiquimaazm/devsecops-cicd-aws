@@ -72,8 +72,12 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG app/
+          docker build \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY:latest \
+            app/
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+          echo "latest_image=$ECR_REGISTRY/$ECR_REPOSITORY:latest" >> "$GITHUB_OUTPUT"
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@master
@@ -85,7 +89,9 @@ jobs:
           severity: CRITICAL
 
       - name: Push image to Amazon ECR
-        run: docker push ${{ steps.build-image.outputs.image }}
+        run: |
+          docker push ${{ steps.build-image.outputs.image }}
+          docker push ${{ steps.build-image.outputs.latest_image }}
 
       - name: Deploy to EC2 with rollback support
         uses: appleboy/ssh-action@v1.1.0
@@ -96,5 +102,4 @@ jobs:
           script: |
             chmod +x ~/devsecops-cicd-aws/deploy/deploy.sh
             AWS_REGION=${{ env.AWS_REGION }} ~/devsecops-cicd-aws/deploy/deploy.sh \
-              "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}" \
-              "${{ github.sha }}"
+              "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}"
