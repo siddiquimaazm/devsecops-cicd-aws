@@ -1,10 +1,10 @@
-name: DevSecOps CI/CD Pipeline (AWS)
+﻿name: DevSecOps CI/CD Pipeline (AWS)
 
 on:
-  push:
-    branches: [ "main" ]
+# push:
+# branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+# branches: [ "main" ]
 
 env:
   AWS_REGION: ap-south-1
@@ -49,7 +49,7 @@ jobs:
 
   build-scan-push-deploy:
     needs: test-and-security
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: false # paused to avoid ECR/EC2 recreation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
